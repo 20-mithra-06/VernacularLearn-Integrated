@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: vernacularlearn
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: VERNACULARLEARN_DB_PATH
+        value: /var/data/vernacularlearn.db
+
+    disk:
+      name: vernacularlearn-data
+      mountPath: /var/data
+      sizeGB: 1
