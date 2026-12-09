@@ -5,7 +5,7 @@ def ask_gemini(prompt):
     try:
         from google import genai
         client=genai.Client(api_key=key)
-        response=client.models.generate_content(model=os.getenv("GEMINI_MODEL","gemini-2.5-flash"),contents=prompt)
+        response=client.models.generate_content(model=os.getenv("GEMINI_MODEL","gemini-3.5-flash-lite"),contents=prompt)
         return response.text.strip() if response and response.text else None
     except Exception:
         return None
